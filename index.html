@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HÖNKTÜRME AK A/\ HABER</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 40px; 
+        }
+
+        /* --- 1. DÜZENLENEBİLİR BORSA BANDI --- */
+        .ticker-wrap {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            height: 40px;
+            background-color: #111;
+            border-bottom: 2px solid #ffcc00;
+            z-index: 2000;
+        }
+
+        .ticker {
+            display: inline-block;
+            height: 40px;
+            line-height: 40px;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation: ticker-move 35s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 35px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        .up { color: #00ff00; } 
+        .down { color: #ff3333; } 
+
+        @keyframes ticker-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* --- 3. BOTAN İDDAA BÜROSU & EDİTÖR ANALİZİ --- */
+        .betting-widget {
+            position: fixed;
+            right: 20px;
+            top: 150px;
+            width: 280px;
+            background: #222;
+            color: #fff;
+            border: 2px solid #333;
+            border-top: 5px solid #00ff00;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Arial Narrow', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 1500;
+        }
+
+        .bet-header {
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-align: center;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+
+        .bet-row {
+            background: #333;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .bet-title { color: #ddd; margin-bottom: 5px; font-weight: bold; }
+
+        .bet-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .bet-btn {
+            background: #444;
+            padding: 5px;
+            flex: 1;
+            text-align: center;
+            border: 1px solid #555;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .bet-btn:hover { background: #00ff00; color: #000; font-weight: bold; }
+        .bet-btn span { display: block; font-size: 0.75rem; color: #ffcc00; }
+        .bet-btn:hover span { color: #000; }
+
+        .editor-note {
+            margin-top: 20px;
+            border-top: 1px dashed #555;
+            padding-top: 15px;
+        }
+
+        .editor-label {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .editor-text {
+            background: #1a1a1a;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #bbb;
+            border-left: 3px solid #ffcc00;
+            font-style: italic;
+        }
+
+        /* HEADER & GENEL YAPI */
+        header {
+            position: relative;
+            background: radial-gradient(circle at center, #ff0000 0%, #8b0000 70%, #4a0000 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 6px solid #ffcc00;
+            overflow: hidden;
+        }
+
+        .logo-box { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .h-logo { font-size: 5rem; font-weight: 900; color: #ffcc00; text-shadow: 4px 4px 0px #000; letter-spacing: -8px; }
+        header h1 { margin: 0; font-size: 4rem; font-family: 'Arial Black', sans-serif; text-transform: uppercase; color: #fff; text-shadow: 4px 4px 0px #000; }
+        header p { font-size: 1.4rem; margin-top: 15px; font-weight: bold; text-transform: uppercase; }
+
+        .breaking-news { background-color: #ffcc00; color: #000; padding: 12px 0; font-weight: 900; overflow: hidden; white-space: nowrap; border-bottom: 3px solid #000; }
+        .breaking-news span { display: inline-block; padding-left: 100%; animation: marquee 25s linear infinite; font-size: 1.2rem; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        nav { background-color: #1a1a1a; padding: 18px; text-align: center; position: sticky; top: 40px; z-index: 1000; }
+        nav a { color: white; text-decoration: none; margin: 0 20px; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; }
+
+        .container { width: 92%; max-width: 1200px; margin: 30px auto; padding-right: 310px; }
+
+        /* MANŞET BÜYÜME EFEKTİ */
+        .featured { background: white; padding: 30px; margin-bottom: 30px; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.4s ease; }
+        .featured:hover { transform: scale(1.02); }
+        .featured h2 { color: #c40000; border-left: 10px solid #c40000; padding-left: 20px; font-size: 2.2rem; margin-bottom: 25px; }
+        .featured img { display: block; margin: 20px auto; width: 50%; height: 500px; object-fit: cover; border: 8px solid #f0f0f0; border-radius: 8px; }
+        .featured p { font-size: 1.15rem; line-height: 1.8; text-align: center; color: #333; }
+
+        /* HABER KARTLARI BÜYÜME EFEKTİ */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .news-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; cursor: pointer; }
+        .news-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .news-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }
+        
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 40px; margin-top: 60px; font-weight: bold; }
+
+        @media (max-width: 1100px) {
+            .betting-widget { position: relative; width: auto; top: 0; right: 0; margin-bottom: 30px; }
+            .container { padding-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+    <div class="ticker">
+        <div class="ticker-item">ÜLKER HOLDİNG: <span class="down">▼ -15.4%</span></div>
+        <div class="ticker-item">KOÇ HOLDİNG: <span class="down">▼ -0.2%</span></div>
+        <div class="ticker-item">DOLARSSS: <span class="up">▲ +88.0%</span></div>
+        <div class="ticker-item">OTİZMLİ ESEK: <span class="up">▲ +45.8%</span></div>
+        <div class="ticker-item">YAVRU EŞŞEK: <span class="down">▼ -5.2%</span></div>
+        <div class="ticker-item">BOTAN COIN: <span class="up">▲ +12.0%</span></div>
+    </div>
+</div>
+
+<div class="betting-widget">
+    <div class="bet-header">A/\ HELAL İDDAA</div>
+    <div class="bet-row">
+        <div class="bet-title">Dershanede bugün "BURDUR" anılır mı?</div>
+        <div class="bet-options">
+            <div class="bet-btn">anımsanır<span>3.23</span></div>
+            <div class="bet-btn">anılmaz <span>1.50</span></div>
+        </div>
+    </div>
+    <div class="bet-row">
+        <div class="bet-title">Şehit verilir mi?</div>
+        <div class="bet-options">
+            <div class="bet-btn">verilir<span>126.5</span></div>
+            <div class="bet-btn">verilmez<span>1.20</span></div>
+        </div>
+    </div>
+    <div class="bet-row">
+        <div class="bet-title">Mert Cidir tyt mat fulleyebilir mi?</div>
+        <div class="bet-options">
+            <div class="bet-btn">FÜLLER <span>110.0</span></div>
+            <div class="bet-btn">1 yanlış veya üst <span>1.21</span></div>
+        </div>
+    </div>
+    <div class="editor-note">
+        <div class="editor-label">✍️prof.doç BOTAN'ın bankosu</div>
+        <div class="editor-text">
+            "Mert matematiği teomanın sürekli müziği bıraktığı gibi sürekli bırakıyor 24 saat çalışsa tyt mat fulleyemez bir yerde patır kütür bırakır. ev araba ne varsa satın hayıra basın."
+        </div>
+    </div>
+    <div style="text-align: center; font-size: 0.7rem; color: #888; margin-top: 15px;">
+        HÖNKTÜRME AK GÜVENCESİYLE 
+    </div>
+</div>
+
+<header>
+    <div class="logo-box">
+        <div class="h-logo">/\</div>
+        <h1>HÖNKTÜRME AK</h1>
+    </div>
+    <p>Yersiz Haber Yapıyoruz A/\</p>
+</header>
+
+<div class="breaking-news">
+    <span>🚨 SON DAKİKA: Saygıdeğmez sayısalcı Mert CİDİR, MURAT ÜLKER'İ masadan kaçırdı! ÜLKER A.Ş.AK hisselerinde "MERT ETKİSİ" paniği... 🚨</span>
+</div>
+
+<nav>
+    <a href="#">Gündem</a>
+    <a href="#">Spor</a>
+    <a href="#">Ekonomi</a>
+    <a href="#">Teknoloji</a>
+</nav>
+
+<div class="container">
+    <div class="featured"> 
+        <h2>SAYISALCI HER MASADA</h2>
+        <img src="images/photo_2026-03-03_17-51-17.jpg" alt="Manşet Haber">
+        <p>Saygıdeğmez sayısalcı Mert CİDİR, Murat ÜLKER ve Rahmi koç ile aynı masada görüntülendi. Sayısal yeteneksizliğiyle bilinmeyen Mert CİDİR ile ünlümsü iş adamlarıyla beraber o masada ne konuştu bilinmez iken, birden Rahmi KOÇ masadan hızlıca kalktı ve telefon görüşmesi gerçekleştirdi. O esnada donnnnnnarumayı darlayan milan taraftarı taktiğiyle Rahmi Bey'i darlayan paparazilerimiz neden masadan hızlıca kalktığını sorduğunda Rahmi KOÇ "oğluşummm kişisi fenerbahçeyi istiyormuş, şampiyon yapacakmış. HÖNKÜRTTTTTTTME AK dedim" dedi. İddialara göre onda da Mert cidir'in parmakısı varmış. Eleştirmenlerin "Mert'in burda ne işi var sjsjsjsjsj(sıjısıjısıjı)" söylemlerine Mert CİDİR'in fanları tepki gösterdi. Yaş aralığı 5-15 arası değişen veled-i zinalar "Mert abinin youtube+instagramda+tiktokta 15 milyon takipçisi var israilin ise 10 milyon çerez la bunlar" söylemleriyle bağırtttttı. Masada Mert CİDİR'in Murat ÜLKER'e "ben ülker çiğolatlı gofret sevmiom la" demesi üzerine olan Gülüşmelere rahatsız olan Murat ÜLKER masadan erken kalktı. Bu olaydan hemen sonra ÜLKER A.Ş.AK hisselerinde düşüşler görüldü. İlk defa görülen bu etkiye "MERT ETKİSİ" ismi verildi. HÖÖÖÖNNNNNKÜRTTTTMMEEEEEE A/\.</p>
+    </div>
+
+    <div class="news-grid">
+        <div class="news-card">
+            <img src="photo_2026-03-17_00-19-13.jpg" alt="Haber">
+            <h3>DİRİ YATIRIM</h3>
+            <p>YKS öğrencilerinin "NETLERİMİZ YÜKSELMİYOR AK" isyanından sonra başka meslek gruplarına yönlendiği görüldü. En popüler iş imkanı olan modern/otizmli eşek ticaretine rağbet büyük. 1991'den bu yana yüksek düşüşlere geçen eşek sayısı, 2020 'de 108 bin, 2025'te ise 60 binlere kadar düştü. Düşüşlere ilişkin açıklamalarda bulunan Eşek Uzmanı "Eşek fotoğrafında eşeğin yanındaki yüzü görünmeyen kişi bizim Botan sjsjsjjsjjsjsjsjjsjsjsj" ifşalamasında bulundu. YARRRRRDDDDDDI.</p>
+        </div>
+
+        <div class="news-card">
+            <img src="photo_2026-03-31_20-59-23.jpg" alt="Haber">
+            <h3>URFADA 3D SKANDALISI</h3>
+            <p>Allahın gönderdiği peygamberin ateşe cübürlop yapıldığı Urfa bugün gene şaşırtmadı. Bir dershanede Yapılan 3D sınavında 20-30 yapanların 50-60'ı gördüğü ve ronaldo gibi soğukkanlı tavırları şaşşşşıııırtttttı. Türkiyece ünsüz sayısalcı Mert CİDİR "yapılan sınavda olanlar düşşşşşündürcüüü" dedi. Bu adam neden heryerde ak. 3D yazarı Eyüp B. ise "3 üzeri 3'e 9 dedik utanç tablosu" dedi. İddialara göre sınavın türkçesi suriyeliler ülkeye alınırken yapılan dil öğrenme sınavı, matematiği "şuraya uyduruk bir tablo çizelim" baseitliğinde, tarih ve din kültürü ise İsviçredeki dedelerine büyükbaba diyen çocukların bile fulleyeceği bir sınav olup Urfalılara özel "+1 net bro" havalarına girmesi için HZ. İbrahim sorusu sorulduğu ise iddialarımız arasında. HÖNNNNKÜRTTTTTME AK. 3D yöneticileri ise olaya ilişkin soruşturma açılacağını duyurdu. Ne gerek vardı Belhanda.</p>
+        </div>
+
+        <div class="news-card">
+            <img src="photo_2026-03-31_21-42-35.jpg" alt="Haber">
+            <h3>BAHİS SKANDALI</h3>
+            <p>Olayların bitmediği, muhabirlerimizin etrafında çadır kurduğu dershaneye bahis soruşturmaması. İddiaların odağındaki dershanede dönem başından beri, bahis oynatıldığına dair söylentiler var. Burası TFF 5. lig mi ak. İddiaya göre bir student'ın kağıt kalemle max ve min win'in belirlediği sistemle kumar oynatıyormuş. Oynatılan bahislerin bazılarının ise "koç bugün 11.5 üst/alt öğrenci alır-mat hocası şikayet edilir(1.50 oran)/edilmez(1.20 oran)-dershanede bugün biri şehit düşer(22.75 oran)-dershanede BURDUR'dan bahsedilir(12 oran)" olduğuna dair söylentiler var. İsmi verilmeyen bir bilirkişi "Siz birde benim denizliye attığım frikik golüne bakın" dedi. Sen ne diyon ak. Olaya ilişkin araştırma yapan İDDİA UZMANI prof. dr. doç. Botan ise "salı günleri 11.5 alt öğrenci alınıyor varınızı yoğunuzu basın alta" dedi. bu adam futboldan anlamıyor ak.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 HÖNKTÜRME AK | Yersiz Haber Ajansı
+</footer>
+
+</body>
+</html>
